@@ -1,0 +1,38 @@
+# Backend
+backend/vendor/
+backend/var/
+backend/.env
+backend/.env.local
+backend/.env.dev
+backend/.env.test
+backend/.env.*.local
+backend/config/jwt/*.pem
+backend/public/bundles/
+backend/.phpunit.cache/
+backend/phpunit.xml
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+frontend/.env.local
+frontend/.env.*.local
+frontend/coverage/
+
+# Artefactos de pruebas locales
+*.pdf
+*.csv
+!docs/**/*.pdf
+!docs/**/*.csv
+
+# Editors / OS
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log

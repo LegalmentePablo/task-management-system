@@ -1,0 +1,32 @@
+parameters:
+    app.jwt_ttl: '%env(int:JWT_TTL)%'
+    app.refresh_token_ttl: '%env(int:REFRESH_TOKEN_TTL)%'
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+
+    App\:
+        resource: '../src/'
+        exclude:
+            - '../src/DependencyInjection/'
+            - '../src/Entity/'
+            - '../src/Kernel.php'
+            - '../src/DTO/'
+
+    App\EventSubscriber\RequestSanitizerSubscriber:
+        arguments:
+            $logger: '@logger'
+
+    App\Service\Process\SafeProcessRunner:
+        arguments:
+            $logger: '@logger'
+
+    App\Service\Auth\RefreshTokenService:
+        arguments:
+            $ttlSeconds: '%app.refresh_token_ttl%'
+
+    App\Service\Security\CsrfTokenIssuer:
+        arguments:
+            $appSecret: '%env(APP_SECRET)%'
